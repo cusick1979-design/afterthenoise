@@ -117,12 +117,12 @@
   border: none;
   background: none;
   border-radius: 0;
-  line-height: 1.8;
+  line-height: 1.6;
   font-size: 1.05rem;
   text-align: left;
   opacity: .95;
 }
-    .accordion-content p { margin: 0 0 8px; } .accordion {
+    .accordion-content p { margin: 0 0 10px; } .book-blurb p { margin: 0 0 10px; } .threshold p { margin: 0 0 10px; } .accordion {
       margin-top: 30px;
       border-radius: 18px;
       overflow: hidden;
@@ -154,10 +154,9 @@
   overflow: hidden;
   transition: max-height .35s ease, padding .3s ease;
   padding: 0 18px;
-  line-height: 1.5;
+  line-height: 1.6;
   color: #d0d0d0;
   text-align: left;
-  white-space: pre-line;
 }
 .accordion-content.open {
   padding: 0 18px 18px;
@@ -208,6 +207,20 @@
   border: 0;
 }
   .wolf-hero-video{display:block;width:520px;max-width:95%;height:auto;margin:0 auto 30px;border-radius:6px;box-shadow:0 0 30px rgba(255,111,97,.6);background:#000}
+@media (max-width: 600px) {
+  body { padding: 20px 16px; }
+  header img { width: min(340px, 100%); max-width: 100%; margin-bottom: 14px; }
+  h1 { font-size: 2rem; margin-bottom: 20px; }
+  .intro { font-size: 1.05rem; line-height: 1.6; text-align: left; margin-bottom: 28px; }
+  .wolf-hero-video { max-width: 100%; margin-bottom: 22px; }
+  .video-wrap { margin: 24px auto; }
+  .social { gap: 12px; margin-top: 22px; }
+  .social a { font-size: 1rem; padding: 12px 16px; }
+  .book-blurb, .threshold, .accordion-content { font-size: 1rem; line-height: 1.6; }
+  .accordion-header { padding: 16px; font-size: 16px; }
+  .accordion-content { padding: 0 16px; }
+  .accordion-content.open { padding: 0 16px 16px; }
+}
 </style>
 </head>
 <body>
@@ -276,20 +289,7 @@
   Follow on Instagram
 </a>
     <img src="assets/icons/book-one-cover.jpg" class="book-cover" alt="Book cover" loading="lazy" decoding="async">
-   <div class="book-blurb">
-  Early recovery is loud. Your thoughts race. Your emotions swing.
-  Your brain won’t shut up now that the chemicals are gone.
-  <br><br>
-  <strong>After The Noise</strong> is a beginner-friendly guide to early recovery
-  written by someone who’s lived it — not a guru, not a clinician,
-  just someone in recovery who’s lost more than he’s gained and had to learn,
-  the hard way, what actually helps and what’s just noise pretending to be wisdom.
-  <br><br>
-  Blending straight talk, humor, Cognitive Behavioral Therapy (CBT),
-  SMART Recovery principles, and grounded philosophy,
-  this book is meant to sit beside you in the early days —
-  when clarity feels distant and everything feels personal.
-</div>
+   <div class="book-blurb"><p>Early recovery is loud. Your thoughts race. Your emotions swing. Your brain won’t shut up now that the chemicals are gone.</p><p><strong>After The Noise</strong> is a beginner-friendly guide to early recovery written by someone who’s lived it — not a guru, not a clinician, just someone in recovery who’s lost more than he’s gained and had to learn, the hard way, what actually helps and what’s just noise pretending to be wisdom.</p><p>Blending straight talk, humor, Cognitive Behavioral Therapy (CBT), SMART Recovery principles, and grounded philosophy, this book is meant to sit beside you in the early days — when clarity feels distant and everything feels personal.</p></div>
 <div>
 <a href="https://a.co/d/0fgl5gAV" target="_blank" rel="noopener noreferrer"
    style="
@@ -317,11 +317,7 @@
   <a href="https://a.co/d/0dtLEtRi" target="_blank" rel="noopener noreferrer" aria-label="Buy the After The Noise coloring book on Amazon"><img
     src="assets/icons/coloring-book-front.jpg"
     alt="After The Noise Coloring Book Cover" class="book-cover" loading="lazy" decoding="async"></a> <a href="https://a.co/d/0dtLEtRi" target="_blank" rel="noopener noreferrer" aria-label="Buy the After The Noise coloring book on Amazon"><img src="assets/icons/coloring-book-back.jpg" alt="After The Noise Coloring Book Back Cover" class="book-cover" loading="lazy" decoding="async"></a>
-  <div class="book-blurb">
-  When was the last time you sat with yourself without reaching for a distraction?
-  <br><br>
-  <strong>After The Noise — The Five Rings</strong> is an advanced adult coloring book: 44 illustrations built through Earth, Water, Fire, Wind and Void — Miyamoto Musashi's Five Rings run through recovery, shadow work and finding signal in the noise. No elementary pages, no filler. Sit with it, slow down, and stay conscious long enough to hear yourself think.
-  </div>
+  <div class="book-blurb"><p>When was the last time you sat with yourself without reaching for a distraction?</p><p><strong>After The Noise — The Five Rings</strong> is an advanced adult coloring book: 44 illustrations built through Earth, Water, Fire, Wind and Void — Miyamoto Musashi's Five Rings run through recovery, shadow work and finding signal in the noise. No elementary pages, no filler. Sit with it, slow down, and stay conscious long enough to hear yourself think.</p></div>
   <div>
   <a href="https://a.co/d/0dtLEtRi" target="_blank" rel="noopener noreferrer"
      style="display:inline-block;padding:14px 22px;border-radius:12px;background:#ff9900;color:#111;font-weight:800;text-decoration:none;letter-spacing:.2px;box-shadow:0 10px 24px rgba(0,0,0,.35);">
@@ -340,129 +336,14 @@
 <h2 style="text-align:center; margin-bottom:20px;">
   Book Two — Idiolocator</h2> <p>Book Two — The Idiolocator. In progress.</p>
     <img src="assets/icons/booktwo-cover.webp" class="book-cover" alt="Idiolocator Book Two cover" width="1024" height="1536" loading="lazy" decoding="async">
-    <div class="threshold">
-      <strong>I’ve been through this shit, and I’m still in it.</strong><br>
-      If you’re reading this, you’re not weak — you’re tired of pretending what you’ve been doing was working.<br>
-      Open a chapter if you want.
-    </div>
+    <div class="threshold"><p><strong>I’ve been through this shit, and I’m still in it.</strong> If you’re reading this, you’re not weak — you’re tired of pretending what you’ve been doing was working. Open a chapter if you want.</p></div>
     <div class="accordion">
       <div class="accordion-item">
         <button class="accordion-header" type="button" id="chapter-1-header" aria-expanded="false" aria-controls="chapter-1-content">
           <span><span class="chip">Sneak Peek</span>Chapter I</span>
           <span class="accordion-icon" aria-hidden="true">+</span>
         </button>
-        <div class="accordion-content" id="chapter-1-content" role="region" aria-labelledby="chapter-1-header" aria-hidden="true">
-          <strong>CHAPTER ONE — Don’t Lie to the Map</strong>
-<p>Nobody claps when you decide to stop running.</p>
-There’s no parade for quitting the thing that was slowly killing you. No trophy for choosing clarity over chaos. Most of the time, the only sound you hear is the static in your own head and the quiet judgment of people who don’t know half the shit you survived.
-And even the ones who do know?
-A lot of them still don’t clap.
-They just watch.
-Waiting to see if this is real or just another chapter you’ll pretend never happened.
-That’s life.
-That’s people.
-That’s exactly why this decision has to be ten toes.
-This chapter isn’t about motivation.
-It’s about orientation.
-Because before you build anything — a life, a future, a business, an empire, even a peaceful morning — you have to find the Idiolocator.
-That sign in the mall that says YOU ARE HERE.
-In recovery, it hits different.
-It doesn’t say:
-“You’re doing great.”
-“You’re almost there.”
-“You’re special.”
-It says:
-You are here.
-In rehab.
-Rebuilding.
-Stripped of shortcuts.
-No substances. No lies that still work.
-That dot is humbling as hell.
-That’s why most people refuse to stand on it.
-They want to skip ahead.
-They want to jump straight to the comeback story.
-They want to talk goals before they admit reality.
-But the map doesn’t move for fantasies.
-You don’t get to route yourself out of chaos if you’re lying about where you’re standing.
-And this is where the Baltimore in me speaks up — not loud, not dramatic, just calm and serious:
-You can’t fake your location and still make it home.
-Where I’m from, you learn early: the street doesn’t care what you meant to do. It cares what you did, what you repeated, and whether you respected the situation.
-Same rule here.
-So let’s say it clean:
-You’re not here because you’re weak.
-You’re here because something finally didn’t work anymore.
-That’s not failure.
-That’s information.
-The Dot Is Sacred
-Recovery doesn’t start when you stop using.
-It starts when you stop pretending.
-CBT calls this reality testing.
-Hermeticism calls it correspondence — as within, so without.
-The streets call it keeping it a buck.
-Different languages. Same law.
-If you lie about where you are, every move you make after that is crooked.
-That’s why people relapse with big plans in their mouth.
-Because the plan might be real — but the starting point is fake.
-Standing on the dot means:
-admitting you don’t know everything
-accepting you’re rebuilding from the ground up
-letting go of comparisons
-shutting up long enough to learn
-That last one is hard.
-Especially in rehab.
-Rehab Is the Stoop With Fluorescent Lights
-Rehab is basically a neighborhood bench with rules.
-Everybody watching everybody.
-Everybody clocking who talks smart, who’s performing, who’s really locked in, who’s just killing time.
-And comparison spreads fast.
-You see someone reading books, talking strategy, thinking long-term — and something tightens in your chest.
-That ain’t hate.
-That’s hunger.
-But if you don’t check it, jealousy will have you crashing out over timelines you made up in your head.
-Here’s the Idiolocator theory in real life:
-Jealousy only hurts when you think you’re supposed to be somewhere else.
-So you come back to the dot:
-I’m here.
-I’m alive.
-I’m rebuilding.
-I’m not late.
-I’m not early.
-I’m accurate.
-Accuracy beats hype every time.
-Don’t Rush the Corner - Baltimore Logic
-Where I’m from, there’s another rule you learn fast:
-You don’t rush the corner.
-You don’t come flying out blind just because you’re emotional, impatient, scared, or feeling yourself. You slow down. You check the angle. You listen before you move.
-Because rushing the corner gets people hurt.
-That’s not paranoia.
-That’s situational awareness.
-Recovery works the same way.
-Most relapses happen because people rush the corner.
-They sprint past the Idiolocator.
-They skip the dot.
-They assume they know what’s next.
-They think:
-“I’m good now.”
-“I’ve learned enough.”
-“I can handle it.”
-“I’m different.”
-That’s rushing the corner with your hands in your pockets and your head full of stories.
-CBT would call it faulty prediction.
-Hermeticism would call it effect without understanding cause.
-Baltimore calls it moving reckless.
-Same mistake.
-Ten toes doesn’t mean charging forward.
-Ten toes means planting your feet before you move.
-You don’t rush the corner with cravings.
-You don’t rush the corner with money.
-You don’t rush the corner with relationships.
-You don’t rush the corner with big plans while your foundation is still wet.
-You slow your breathing.
-You scan your thoughts.
-You play the tape all the way out.
-Play the Tape Out
-          To be continued
-        </div>
+        <div class="accordion-content" id="chapter-1-content" role="region" aria-labelledby="chapter-1-header" aria-hidden="true"><p><strong>CHAPTER ONE — Don’t Lie to the Map</strong></p><p>Nobody claps when you decide to stop running. There’s no parade for quitting the thing that was slowly killing you. No trophy for choosing clarity over chaos. Most of the time, the only sound you hear is the static in your own head and the quiet judgment of people who don’t know half the shit you survived. And even the ones who do know? A lot of them still don’t clap. They just watch. Waiting to see if this is real or just another chapter you’ll pretend never happened.</p><p>That’s life. That’s people. That’s exactly why this decision has to be ten toes.</p><p>This chapter isn’t about motivation. It’s about orientation.</p><p>Because before you build anything — a life, a future, a business, an empire, even a peaceful morning — you have to find the Idiolocator.</p><p>That sign in the mall that says YOU ARE HERE.</p><p>In recovery, it hits different. It doesn’t say: “You’re doing great.” “You’re almost there.” “You’re special.” It says: You are here. In rehab. Rebuilding. Stripped of shortcuts. No substances. No lies that still work.</p><p>That dot is humbling as hell. That’s why most people refuse to stand on it.</p><p>They want to skip ahead. They want to jump straight to the comeback story. They want to talk goals before they admit reality.</p><p>But the map doesn’t move for fantasies. You don’t get to route yourself out of chaos if you’re lying about where you’re standing.</p><p>And this is where the Baltimore in me speaks up — not loud, not dramatic, just calm and serious: You can’t fake your location and still make it home.</p><p>Where I’m from, you learn early: the street doesn’t care what you meant to do. It cares what you did, what you repeated, and whether you respected the situation.</p><p>Same rule here. So let’s say it clean: You’re not here because you’re weak. You’re here because something finally didn’t work anymore. That’s not failure. That’s information.</p><p>The Dot Is Sacred</p><p>Recovery doesn’t start when you stop using. It starts when you stop pretending.</p><p>CBT calls this reality testing. Hermeticism calls it correspondence — as within, so without. The streets call it keeping it a buck. Different languages. Same law.</p><p>If you lie about where you are, every move you make after that is crooked. That’s why people relapse with big plans in their mouth. Because the plan might be real — but the starting point is fake.</p><p>Standing on the dot means: admitting you don’t know everything accepting you’re rebuilding from the ground up letting go of comparisons shutting up long enough to learn That last one is hard. Especially in rehab.</p><p>Rehab Is the Stoop With Fluorescent Lights</p><p>Rehab is basically a neighborhood bench with rules. Everybody watching everybody. Everybody clocking who talks smart, who’s performing, who’s really locked in, who’s just killing time.</p><p>And comparison spreads fast. You see someone reading books, talking strategy, thinking long-term — and something tightens in your chest. That ain’t hate. That’s hunger. But if you don’t check it, jealousy will have you crashing out over timelines you made up in your head.</p><p>Here’s the Idiolocator theory in real life: Jealousy only hurts when you think you’re supposed to be somewhere else.</p><p>So you come back to the dot: I’m here. I’m alive. I’m rebuilding. I’m not late. I’m not early. I’m accurate. Accuracy beats hype every time.</p><p>Don’t Rush the Corner - Baltimore Logic</p><p>Where I’m from, there’s another rule you learn fast: You don’t rush the corner. You don’t come flying out blind just because you’re emotional, impatient, scared, or feeling yourself. You slow down. You check the angle. You listen before you move.</p><p>Because rushing the corner gets people hurt.</p><p>That’s not paranoia. That’s situational awareness. Recovery works the same way. Most relapses happen because people rush the corner.</p><p>They sprint past the Idiolocator. They skip the dot. They assume they know what’s next. They think: “I’m good now.” “I’ve learned enough.” “I can handle it.” “I’m different.” That’s rushing the corner with your hands in your pockets and your head full of stories.</p><p>CBT would call it faulty prediction. Hermeticism would call it effect without understanding cause. Baltimore calls it moving reckless. Same mistake.</p><p>Ten toes doesn’t mean charging forward. Ten toes means planting your feet before you move.</p><p>You don’t rush the corner with cravings. You don’t rush the corner with money. You don’t rush the corner with relationships. You don’t rush the corner with big plans while your foundation is still wet.</p><p>You slow your breathing. You scan your thoughts. You play the tape all the way out.</p><p><strong>Play the Tape Out</strong></p><p>To be continued</p></div>
       </div>
       <div class="accordion-item">
         <button class="accordion-header" type="button" id="chapter-2-header" aria-expanded="false" aria-controls="chapter-2-content">
@@ -519,11 +400,11 @@ Play the Tape Out
   <a href="mailto:AfterTheNoise@proton.me" style="color:#aaa;">AfterTheNoise@proton.me</a>
 </footer>
 <section class="author-note">
-  <p>
-    After The Noise is a personal work compiled by Martin Cusick Jr.<br>
-    These words come from lived experience.<br>
-    Share freely, comment openly, and pass it on if it helps.
-  </p>
+ <p>
+ After The Noise is a personal work compiled by Martin Cusick Jr. 
+ These words come from lived experience. 
+ Share freely, comment openly, and pass it on if it helps.
+ </p>
 </section>
 <section id="quiet-thank-you" style="
   max-width: 760px;
@@ -534,54 +415,54 @@ Play the Tape Out
   line-height: 1.5;
   opacity: .95;
 ">
-  <h2 style="
-    color:#ff6f61;
-    text-align:center;
-    margin-bottom:40px;
-  ">
-    A Quiet Thank You
-  </h2>
-  <p>If my name ends up anywhere near this work, don’t get it twisted:</p>
-  <p>
-    I don’t do this alone.<br>
-    I don’t muscle it.<br>
-    I get carried — and I pay attention.
-  </p>
-  <p><strong>To my son —</strong><br>
-    You are the reason this work has weight.<br>
-    You don’t rescue me — you aim me.<br>
-    Every step I take now asks the same question:<br>
-    <em>Would this man be safe to follow?</em><br>
-    I’m building toward yes.
-  </p>
-  <p>
-    None of this is dramatic.<br>
-    It’s repetition.<br>
-    Accountability.<br>
-    People who don’t let me lie comfortably.
-  </p>
-  <p>
-    This isn’t a victory lap.<br>
-    It’s a location marker.
-  </p>
-  <p>
-    I’m not here alone.<br>
-    I stopped fighting the map.
-  </p>
-  <p style="margin-top:30px; font-style:italic; text-align:center;">
-    In a universe this loud,<br>
-    clarity isn’t found —<br>
-    it’s allowed.
-  </p>
-  <p style="
-    margin-top:34px;
-    text-align:center;
-    font-size:.85rem;
-    opacity:.7;
-    font-style:italic;
-  ">
-    But only after the noise.
-  </p>
+ <h2 style="
+ color:#ff6f61;
+ text-align:center;
+ margin-bottom:40px;
+ ">
+ A Quiet Thank You
+ </h2>
+ <p>If my name ends up anywhere near this work, don’t get it twisted:</p>
+ <p>
+ I don’t do this alone. 
+ I don’t muscle it. 
+ I get carried — and I pay attention.
+ </p>
+ <p><strong>To my son —</strong> 
+ You are the reason this work has weight. 
+ You don’t rescue me — you aim me. 
+ Every step I take now asks the same question: 
+ <em>Would this man be safe to follow?</em> 
+ I’m building toward yes.
+ </p>
+ <p>
+ None of this is dramatic. 
+ It’s repetition. 
+ Accountability. 
+ People who don’t let me lie comfortably.
+ </p>
+ <p>
+ This isn’t a victory lap. 
+ It’s a location marker.
+ </p>
+ <p>
+ I’m not here alone. 
+ I stopped fighting the map.
+ </p>
+ <p style="margin-top:30px; font-style:italic; text-align:center;">
+ In a universe this loud, 
+ clarity isn’t found — 
+ it’s allowed.
+ </p>
+ <p style="
+ margin-top:34px;
+ text-align:center;
+ font-size:.85rem;
+ opacity:.7;
+ font-style:italic;
+ ">
+ But only after the noise.
+ </p>
 </section>
 <section aria-label="Links"> <h2>Links</h2> <div class="social"> <a href="https://www.youtube.com/playlist?list=PLN_XbrS5UDYQ" target="_blank" rel="noopener noreferrer">Songs Playlist</a> <a href="https://a.co/d/0fgl5gAV" target="_blank" rel="noopener noreferrer">Book One on Amazon</a> <a href="https://a.co/d/0dtLEtRi" target="_blank" rel="noopener noreferrer">Coloring Book on Amazon</a> <a href="mailto:AfterTheNoise@proton.me">AfterTheNoise@proton.me</a> </div> </section> </body>
 </html>
