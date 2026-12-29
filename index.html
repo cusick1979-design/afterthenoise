@@ -139,4 +139,16 @@ v.addEventListener('ended',function(){ATNAnalytics.track('wave_complete')});
 v.addEventListener('error',function(){ATNAnalytics.track('wave_error')},true);}
 })();
 </script>
+<script>
+// Fallback only if native MP4 is unavailable (binary upload pending): reconstruct from preserved parts.
+(function(){var v=document.getElementById('wave-video');if(!v)return;var tried=false;
+function load(){if(tried)return;tried=true;
+Promise.all([0,1,2,3,4,5].map(function(i){return fetch('assets/wave-ocean.mp4.b64.part'+i).then(function(r){return r.text()})}))
+.then(function(ts){var t=ts.join('').replace(/\s/g,'');var bin=atob(t);var b=new Uint8Array(bin.length);
+for(var i=0;i<bin.length;i++)b[i]=bin.charCodeAt(i);
+v.src=URL.createObjectURL(new Blob([b],{type:'video/mp4'}));v.load();}).catch(function(){});}
+v.addEventListener('error',load,true);
+var s=v.querySelector('source');if(s)s.addEventListener('error',load);
+})();
+</script>
 </body></html>
