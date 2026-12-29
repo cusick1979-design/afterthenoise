@@ -1,0 +1,85 @@
+<!-- Preserved legacy check-in/counters/Signal Map code. NOT loaded on homepage per 2026-12-29 directive. -->
+<section id="signal-checkin" style="max-width:760px;margin:40px auto;padding:28px 20px;border:1px solid #ff6f61;border-radius:16px;background:#181818;text-align:center">
+<h2 style="margin:0 0 8px">YOU&rsquo;RE NOT HERE ALONE</h2>
+<p style="margin:0 auto 18px;max-width:560px;line-height:1.6">No names. No mood check-in. No fake numbers. Just a real count of people who showed up and said: I&rsquo;m here.</p>
+<div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:18px">
+<div style="min-width:140px;padding:16px;border:1px solid rgba(255,255,255,.18);border-radius:12px"><div id="atn-count-today" style="font-size:2.2rem;font-weight:900;color:#2ee6c8">&mdash;</div><div>checked in today</div></div>
+<div style="min-width:140px;padding:16px;border:1px solid rgba(255,255,255,.18);border-radius:12px"><div id="atn-count-total" style="font-size:2.2rem;font-weight:900;color:#2ee6c8">&mdash;</div><div>checked in all time</div></div>
+</div>
+<button id="atn-checkin-btn" type="button" style="padding:15px 26px;border-radius:10px;border:0;background:#ff6f61;color:#000;font-weight:900;font-size:1.05rem;cursor:pointer">I&rsquo;M HERE &mdash; CHECK IN</button>
+<p id="atn-checkin-msg" aria-live="polite" style="min-height:1.4em;margin:12px 0 0"></p>
+<p style="font-size:.82rem;opacity:.7;line-height:1.5">Counts are real and start from zero. One check-in per device per day. If you check in, only your state/country total is added to the Signal Map &mdash; never your name or exact location.</p>
+<h3 style="color:#ff6f61;margin:28px 0 8px">SIGNAL MAP</h3>
+<p style="margin:0 0 10px;opacity:.85">Aggregated check-ins by state. No pins. No people tracked.</p>
+<div id="atn-signal-map" style="line-height:1.9">Loading signals&hellip;</div>
+<div style="margin-top:34px;padding-top:24px;border-top:1px solid rgba(255,255,255,.15)">
+<h3 style="color:#ff6f61;margin:0 0 8px">WHAT IF YOU&rsquo;RE WRONG?</h3>
+<p style="opacity:.85;margin:0 0 12px">Today&rsquo;s contradiction:</p>
+<p id="atn-contradiction" style="font-size:1.35rem;font-weight:800;line-height:1.45;max-width:600px;margin:0 auto 16px"></p>
+<button id="atn-checked-btn" type="button" style="padding:12px 22px;border-radius:10px;border:1px solid #2ee6c8;background:transparent;color:#2ee6c8;font-weight:900;cursor:pointer">I CHECKED</button>
+<p style="margin:12px 0 0"><span id="atn-checked-count">&mdash;</span>&nbsp;people checked today.</p>
+<p id="atn-checked-msg" aria-live="polite" style="min-height:1.4em;margin:6px 0 0"></p>
+</div>
+</section>
+<script>
+(function(){
+var NS='afterthenoise-signal-v1',API='https://abacus.jasoncameron.dev/';
+var today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+function get(k){return fetch(API+'get/'+NS+'/'+k).then(function(r){return r.json()}).then(function(d){return (typeof d.value==='number')?d.value:0}).catch(function(){return null})}
+function hit(k){return fetch(API+'hit/'+NS+'/'+k).then(function(r){return r.json()}).then(function(d){return d.value}).catch(function(){return null})}
+function show(id,v){document.getElementById(id).textContent=(v===null||v===undefined)?'—':v.toLocaleString()}
+function refresh(){get('checkins-'+today).then(function(v){show('atn-count-today',v)});get('checkins-total').then(function(v){show('atn-count-total',v)});get('checked-'+today).then(function(v){show('atn-checked-count',v)})}
+var STATES={AL:'Alabama',AK:'Alaska',AZ:'Arizona',AR:'Arkansas',CA:'California',CO:'Colorado',CT:'Connecticut',DE:'Delaware',DC:'Washington DC',FL:'Florida',GA:'Georgia',HI:'Hawaii',ID:'Idaho',IL:'Illinois',IN:'Indiana',IA:'Iowa',KS:'Kansas',KY:'Kentucky',LA:'Louisiana',ME:'Maine',MD:'Maryland',MA:'Massachusetts',MI:'Michigan',MN:'Minnesota',MS:'Mississippi',MO:'Missouri',MT:'Montana',NE:'Nebraska',NV:'Nevada',NH:'New Hampshire',NJ:'New Jersey',NM:'New Mexico',NY:'New York',NC:'North Carolina',ND:'North Dakota',OH:'Ohio',OK:'Oklahoma',OR:'Oregon',PA:'Pennsylvania',RI:'Rhode Island',SC:'South Carolina',SD:'South Dakota',TN:'Tennessee',TX:'Texas',UT:'Utah',VT:'Vermont',VA:'Virginia',WA:'Washington',WV:'West Virginia',WI:'Wisconsin',WY:'Wyoming'};
+function map(){
+ var codes=Object.keys(STATES);
+ Promise.all(codes.map(function(c){return get('region-US-'+c).then(function(v){return [c,v||0]})})).then(function(rows){
+  rows=rows.filter(function(r){return r[1]>0}).sort(function(a,b){return b[1]-a[1]});
+  var el=document.getElementById('atn-signal-map');
+  if(!rows.length){el.textContent='No signals on the map yet. Be the first.';return}
+  el.innerHTML=rows.map(function(r){return '<span style="display:inline-block;margin:3px;padding:6px 12px;border:1px solid rgba(46,230,200,.5);border-radius:999px">📍 '+STATES[r[0]]+' · '+r[1].toLocaleString()+'</span>'}).join('');
+ });
+}
+var LINES=[
+ 'You said you can’t. When’s the last time you checked?',
+ 'What if the rope was never tied — you just stopped pulling?',
+ 'What if you’re not stuck, you’re just loyal to the old story?',
+ 'What if the thing you keep calling your personality is just a pattern?',
+ 'What if nobody is coming because you were supposed to move first?',
+ 'What if your excuses are accurate — and still not a reason to quit?',
+ 'What if the storm isn’t chasing you? What if you keep walking back into it?',
+ 'What if you already know the answer and just don’t like it?',
+ 'What if comfort is the most expensive thing you own?',
+ 'What if you’re not behind — you’re just comparing your inside to their outside?',
+ 'What if the demon isn’t the enemy? What if it’s unused fire?',
+ 'What if five conscious minutes is enough to start?',
+ 'What if you don’t need a new life, just one honest decision today?',
+ 'What if the signal was there the whole time, under the noise?'
+];
+var start=Date.UTC(2026,11,27),now=new Date(today+'T12:00:00Z');
+var idx=((Math.floor((now-start)/86400000)%LINES.length)+LINES.length)%LINES.length;
+document.getElementById('atn-contradiction').textContent=LINES[idx];
+var cbtn=document.getElementById('atn-checkin-btn'),cmsg=document.getElementById('atn-checkin-msg');
+if(localStorage.getItem('atn-checkin')===today){cbtn.disabled=true;cbtn.textContent='CHECKED IN TODAY ✓';cmsg.textContent='You showed up. That counts.'}
+cbtn.addEventListener('click',function(){
+ cbtn.disabled=true;cbtn.textContent='CHECKING IN…';
+ Promise.all([hit('checkins-total'),hit('checkins-'+today)]).then(function(vals){
+  show('atn-count-total',vals[0]);show('atn-count-today',vals[1]);
+  localStorage.setItem('atn-checkin',today);
+  cbtn.textContent='CHECKED IN TODAY ✓';cmsg.textContent='You showed up. That counts. You’re not here alone.';
+  fetch('https://ipapi.co/json/').then(function(r){return r.json()}).then(function(g){
+   var key=null;
+   if(g&&g.country_code==='US'&&STATES[g.region_code])key='region-US-'+g.region_code;
+   else if(g&&g.country_code)key='region-'+g.country_code;
+   if(key)hit(key).then(map);
+  }).catch(function(){});
+ }).catch(function(){cbtn.disabled=false;cbtn.textContent='I’M HERE — CHECK IN';cmsg.textContent='Counter didn’t answer. Nothing was counted — try again.'});
+});
+var xbtn=document.getElementById('atn-checked-btn'),xmsg=document.getElementById('atn-checked-msg');
+if(localStorage.getItem('atn-checked')===today){xbtn.disabled=true;xbtn.textContent='CHECKED ✓'}
+xbtn.addEventListener('click',function(){
+ xbtn.disabled=true;
+ hit('checked-'+today).then(function(v){show('atn-checked-count',v);localStorage.setItem('atn-checked',today);xbtn.textContent='CHECKED ✓';xmsg.textContent='Good. Now act like it.'});
+});
+refresh();map();
+})();
+</script>

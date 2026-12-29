@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://cusick1979-design.github.io/afterthenoise/sitemap.xml
